@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Match Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Resume Match Analyzer</h1>
+      <p>Compare your resume against any job description to find your match score and missing keywords.</p>
+    </header>
+
+    <main>
+      <div class="input-grid">
+        <div class="card">
+          <label for="resumeInput">Paste Your Resume</label>
+          <textarea id="resumeInput" placeholder="Paste your resume text here (skills, experience, projects)..."></textarea>
+        </div>
+
+        <div class="card">
+          <label for="jdInput">Paste Job Description</label>
+          <textarea id="jdInput" placeholder="Paste the target job description here..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="analyzeBtn" class="btn-primary">Analyze Match</button>
+        <button id="sampleBtn" class="btn-secondary">Load Sample Data</button>
+        <button id="clearBtn" class="btn-outline">Clear</button>
+      </div>
+
+      <section id="resultsSection" class="results hidden">
+        <div class="score-card">
+          <div class="score-circle" id="scoreCircle">
+            <span id="scoreValue">0%</span>
+          </div>
+          <div class="score-details">
+            <h2 id="matchVerdict">Match Score</h2>
+            <p id="matchSummary">Paste both texts and click Analyze to see your keyword alignment.</p>
+          </div>
+        </div>
+
+        <div class="keywords-grid">
+          <div class="card">
+            <h3>✅ Matched Keywords (<span id="matchedCount">0</span>)</h3>
+            <div id="matchedTags" class="tag-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>⚠️ Missing Keywords (<span id="missingCount">0</span>)</h3>
+            <div id="missingTags" class="tag-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built with HTML, CSS & JavaScript • 100% Client-Side Privacy (No data leaves your browser)</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
