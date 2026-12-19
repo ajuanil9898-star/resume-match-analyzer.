@@ -1,3 +1,8 @@
+if (typeof pdfjsLib !== "undefined") {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cloudflare.com";
+}
+
 const STOP_WORDS = new Set([
   "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are", "as", "at",
   "be", "because", "been", "before", "being", "below", "between", "both", "but", "by", "can", "did", "do",
@@ -15,22 +20,64 @@ const STOP_WORDS = new Set([
   "well", "also", "including", "within", "across", "based", "related", "field", "degree", "etc"
 ]);
 
+const KNOWN_PHRASES = [
+  "machine learning", "deep learning", "computer vision", "natural language processing",
+  "predictive maintenance", "data analysis", "data science", "finite element analysis",
+  "rest api", "rest apis", "ci/cd", "time series", "time-series", "neural networks",
+  "transfer learning", "reinforcement learning", "generative ai", "large language models",
+  "quality inspection", "cloud deployment", "version control", "agile methodology"
+];
+
 const resumeInput = document.getElementById("resumeInput");
 const jdInput = document.getElementById("jdInput");
+const pdfUpload = document.getElementById("pdfUpload");
 const analyzeBtn = document.getElementById("analyzeBtn");
 const sampleBtn = document.getElementById("sampleBtn");
 const clearBtn = document.getElementById("clearBtn");
 const resultsSection = document.getElementById("resultsSection");
 
+pdfUpload.addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  resumeInput.value = "Extracting text from PDF...";
+  try {
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    let extractedText = "";
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      extractedText += content.items.map(item => item.str).join(" ") + "\n";
+    }
+
+    resumeInput.value = extractedText.trim();
+  } catch (err) {
+    resumeInput.value = "";
+    alert("Could not read this PDF. Try another file or paste your resume text manually.");
+  }
+});
+
 function extractKeywords(text) {
-  const cleaned = text
-    .toLowerCase()
+  let lower = text.toLowerCase();
+  const freq = {};
+
+  for (const phrase of KNOWN_PHRASES) {
+    const regex = new RegExp(`\\b${phrase.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&")}\\b`, "g");
+    const matches = lower.match(regex);
+    if (matches) {
+      freq[phrase] = matches.length;
+      lower = lower.replace(regex, " ");
+    }
+  }
+
+  const cleaned = lower
     .replace(/[^a-z0-9+#.\s-]/g, " ")
     .split(/\s+/)
     .map(word => word.replace(/^[.-]+|[.-]+$/g, ""))
     .filter(word => word.length > 1 && !STOP_WORDS.has(word) && !/^\d+$/.test(word));
 
-  const freq = {};
   for (const word of cleaned) {
     freq[word] = (freq[word] || 0) + 1;
   }
@@ -42,7 +89,7 @@ function analyzeMatch() {
   const jdText = jdInput.value.trim();
 
   if (!resumeText || !jdText) {
-    alert("Please paste both your resume and a job description first.");
+    alert("Please upload/paste your resume and paste a job description first.");
     return;
   }
 
@@ -110,14 +157,15 @@ function renderResults(score, matched, missing) {
 }
 
 sampleBtn.addEventListener("click", () => {
-  resumeInput.value = `Machine Learning Engineer skilled in Python, PyTorch, TensorFlow, SQL, Docker, Git, and REST APIs. Built computer vision and NLP pipelines, deployed deep learning models on Linux servers, and collaborated in Agile sprints.`;
-  jdInput.value = `We are hiring an AI / Machine Learning Engineer with strong Python, PyTorch, Docker, Kubernetes, AWS, SQL, and CI/CD experience. Familiarity with NLP, computer vision, Git, and MLOps pipelines is a plus.`;
+  resumeInput.value = `Machine Learning Engineer skilled in Python, PyTorch, TensorFlow, SQL, Docker, Git, and REST APIs. Built computer vision and predictive maintenance pipelines, deployed deep learning models on Linux servers, and collaborated in Agile sprints.`;
+  jdInput.value = `We are hiring an AI / Machine Learning Engineer with strong Python, PyTorch, Docker, Kubernetes, AWS, SQL, and CI/CD experience. Familiarity with computer vision, predictive maintenance, Git, and cloud deployment is a plus.`;
   analyzeMatch();
 });
 
 clearBtn.addEventListener("click", () => {
   resumeInput.value = "";
   jdInput.value = "";
+  pdfUpload.value = "";
   resultsSection.classList.add("hidden");
 });
 
