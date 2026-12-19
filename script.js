@@ -9,7 +9,10 @@ const STOP_WORDS = new Set([
   "these", "they", "this", "those", "through", "to", "too", "under", "until", "up", "very", "was", "we",
   "were", "what", "when", "where", "which", "while", "who", "whom", "why", "will", "with", "you", "your",
   "yours", "yourself", "yourselves", "role", "work", "working", "team", "experience", "years", "using",
-  "skills", "required", "preferred", "ability", "strong", "knowledge", "looking", "join", "help", "build"
+  "skills", "required", "preferred", "ability", "strong", "knowledge", "looking", "join", "help", "build",
+  "job", "description", "qualifications", "background", "familiarity", "like", "plus", "combining",
+  "systems", "candidate", "responsibilities", "requirements", "ideal", "must", "good", "great", "new",
+  "well", "also", "including", "within", "across", "based", "related", "field", "degree", "etc"
 ]);
 
 const resumeInput = document.getElementById("resumeInput");
