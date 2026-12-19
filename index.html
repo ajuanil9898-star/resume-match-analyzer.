@@ -5,23 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resume Match Analyzer</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cloudflare.com"></script>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Resume Match Analyzer</h1>
-      <p>Compare your resume against any job description to find your match score and missing keywords.</p>
+      <p>Upload your PDF resume or paste text to compare against any job description.</p>
     </header>
 
     <main>
       <div class="input-grid">
         <div class="card">
-          <label for="resumeInput">Paste Your Resume</label>
-          <textarea id="resumeInput" placeholder="Paste your resume text here (skills, experience, projects)..."></textarea>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+            <label for="resumeInput" style="margin: 0;">Your Resume</label>
+            <label for="pdfUpload" class="btn-secondary" style="padding: 0.3rem 0.75rem; font-size: 0.8rem; cursor: pointer; margin: 0;">
+              📄 Upload PDF
+            </label>
+            <input type="file" id="pdfUpload" accept=".pdf" style="display: none;" />
+          </div>
+          <textarea id="resumeInput" placeholder="Upload a PDF above or paste your resume text here..."></textarea>
         </div>
 
         <div class="card">
-          <label for="jdInput">Paste Job Description</label>
+          <label for="jdInput">Job Description</label>
           <textarea id="jdInput" placeholder="Paste the target job description here..."></textarea>
         </div>
       </div>
